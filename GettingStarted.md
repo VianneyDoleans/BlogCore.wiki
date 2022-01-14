@@ -5,7 +5,7 @@
 In order to compile and run the API on your machine you will need  :
 
  - [Visual Studio](https://visualstudio.microsoft.com)
- - [.NET Core 3.1](https://dotnet.microsoft.com/en-us/download/dotnet/3.1)
+ - [.NET 6](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) (.NET Core)
  - A database server. The API is compatible with :
    - [Microsoft SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
    - [PostgreSQL](https://www.postgresql.org/)
