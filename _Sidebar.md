@@ -5,7 +5,4 @@
 ## Global
 
 - [Getting Started](GettingStarted)
-
-## Others
-
-- [Resources](Resources)
+- [Hosting on Heroku](HostingOnHeroku)
