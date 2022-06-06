@@ -22,6 +22,14 @@ This tutorial explain how to host the API on [Heroku](https://www.heroku.com/hom
   - Go to **Config Vars** and click on **Reveal Config Vars**
     - Create a variable ``DatabaseProvider`` with value ``HerokuPostgreSQL``
       - The API will use the **DATABASE_URL** environment variable of Heroku (**DATABASE_URL** is automatically set by Heroku when Postgres add-on is provisioned to an app)).
+    - You can also override appsettings.json values
+      - For example :
+        - Jwt:Issuer -> https://mydevblogapi.herokuapp.com
+        - Jwt:Secret -> anAwesomeVerySuperSecretKey
+        - Jwt:ExpirationInDays -> 2
+- Follow [Create and configure the database](GettingStarted#Create-and-configure-the-database) in order to initialize the Heroku Postgre database.
+    - The explanations to follow are for PostgreSQL database.
+    - You just have to specify ``HerokuPostgreSQL`` instead of PostgreSQL or MsSQL for ``"DatabaseProvider": ""`` and complete ``"ConnectionStrings": { "Default" : "" }`` with Heroku postgre **Database Credentials**
 - Restart your Heroku app.
 - You can now open in a web page ``https://[YourHerokuAppName].herokuapp.com/swagger/index.html``
 

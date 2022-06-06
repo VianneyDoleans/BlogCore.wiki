@@ -6,7 +6,7 @@ In order to compile and run the API on your machine you will need  :
 
  - [Visual Studio](https://visualstudio.microsoft.com)
  - [.NET 6](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) (.NET Core)
- - A database server. The API is compatible with :
+ - A database server installed. The API is compatible with :
    - [Microsoft SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
    - [PostgreSQL](https://www.postgresql.org/)
  - A SQL Client, for example :
@@ -41,6 +41,7 @@ You will have to modify these fields :
      - *you can change choose what you want for the name of the database, **MyBlogDb** isn't an obligation.*
 
 Now you have to generate the scripts needed to create and configure the database.
+- Select **MyBlogAPI** for start-up project inside Visual Studio
  - Open inside **Visual Studio** the **Package Manager Console** (Tools > NuGet Package Manager > Package Manager Console)
  - Inside **Package Manager Console** :
    - Select **DbAccess** inside **Default project** picklist
