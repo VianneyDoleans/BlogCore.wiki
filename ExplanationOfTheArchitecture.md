@@ -14,18 +14,18 @@
    - This project was realized with the will to be adaptable with the maximum of different environments.
  - For this reason,  **Entity Framewok Core** (**EF Core**) was chosen instead of more traditional technology like **ADO.NET**.
 
-### DbAccess
+### DBAccess
 
-- **DbAccess** project is where SQL requests are **encapsulated** for database communications.
+- **DBAccess** project is where SQL requests are **encapsulated** for database communications.
 - **Repository** pattern from **DDD** (**Domain Driven Design**) was used for this purpose.
   - Any access to the database can only be done from the repositories. In this way, database/SQL logic is separated from the rest of the project (and so also the business logic), which improves the robustness of the API.
-  - Each existing entity has its own repository for structuring logic.
+  - Most of the entities have its own repository for structuring logic (except permission (same as role) and account (same as user)).
 - **Unit of work** pattern from **DDD** has been implemented to be combined with the repositories.
   - By doing this, the modifications done by the repositories can be applied or canceled in case of failed operation for example *(There were only kept in the memory until then)*.
 - **Entity Framework Core** already applied repository & Unit of Work patterns from **DDD** in the way it works. Depsite this, I applied these patterns to the project and so encapsulate **Entity Framework Core**. By doing this, the database communications are really totally encapsulated and can be completely redeveloped if needed without any impact on the blog API.
   - I did it because it is a personal project. On most of company projects, it would probably be overkill to do it.
 - **Specification** pattern from **DDD** was also implemented inside this project.
-  - The use of this pattern, to simplify, makes it possible to combine criteria in searches.
+  - The use of this pattern makes it possible to combine criteria in searches.
     - Example : I search articles with a title composed of "chocolate" and "dessert", **and** a minimum of 10 likes **or** an author named "Philippe Etchebest".
   - The most time consuming is to implement specification pattern and then to realize the rules. The benefit is visible later when the business logic have to be realized.
     - In the case of this blog API, specification pattern was totally overkill and incredibly time consuming for the need. This blog API is a personal project with the goal of doing things right, without taking time into account, so it wasn't a problem, but I wouldn't do it in a project that doesn't need it.
@@ -41,11 +41,11 @@
 
 ## Level 2 : Service & DTO
 
-Inside MyBlogAPI project :
+Inside BlogCoreAPI project :
 
 ### Service
 
-- The business logic of the API is inside the services of MyBlogAPI project following DDD's **service pattern**.
+- The business logic of the API is inside the services of BlogCoreAPI project following DDD's **service pattern**.
 - Each service corresponds to a part of business logic of the Blog API.
   - The business logic is encapsulated in the API services: it is not visible from outside (including the controllers).
     - As the business logic is encapsulated and centralized, the robustness of the API increase.
@@ -63,7 +63,7 @@ a new representation of the object.
 
 - Controllers are the section of the API that will allow communication from the API to clients by exposing endpoints.
 - The controllers in this project expose at least one **CRUD**
-(Create, Read, Update, Delete) for each entity.
+(Create, Read, Update, Delete) for each entity most of the time (some entities don't need it).
 - **The controllers do not contain any business logic.**
 - Controllers communicate with services and clients via DTOs.
 
@@ -79,22 +79,23 @@ code in the rest of the API.
 ### Tests
 
 - Tests are realized using **Moq** and **Xunit**, but also Entity Framework Core's **database in memory**.
-- The solution contains **unit tests**, **integration tests** and **functional tests**.
+- The solution contains **unit tests**, **integration tests** and **end-to-end tests**.
 - Tests are executed with a temporary database generated in the memory of the machine (thanks to Entity Framework Core).
   - So do not have to corrupt the data of an existing database for the execution of the tests.
     - Tests can be run indefinitely without variation in the results.
 - Functional tests were realized as generic classes / methods to ensure the generality of the behavior between all CRUD ednpoints of the API.
   - **Helpers** have been developed to encapsulate API requests and so simplify the reading of the functional tests.
 - The tests respect **AAA pattern** (Arrange, Act, Assert).
-- Currently, as I write these lines, the **code coverage** is over **90%** (more than 400 tests).
+- Currently, the **code coverage** is over **80%** (almost 450 tests).
 
 ### Swagger
 
 - The documentation is generated from the code of the API to supply Swagger.
 -  Swagger is accessible through https://localhost:44309/Swagger/index.html in
-development environment or https://mydevblogapi.herokuapp.com/swagger/index.html for this github (you have to wait a bit the loading, Heroku app have to wake up after a time without solicitation).
+development environment or https://blogcoredemo.onrender.com/swagger for this github (you have to wait a bit the loading, Render app have to wake up after a time without solicitation).
 
 ### Git
 
  - [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0-beta.3/) is used for the commits of this project.
- - Most of the time, **GitFlow** workflow is applied.
+ - **GitFlow** workflow is applied. 
+ - Each pull request on master branch must pass the sonarQube scan & test executions.
