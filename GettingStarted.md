@@ -50,7 +50,7 @@ Now you have to generate the scripts needed to create and configure the database
      - ``Add-Migration CreateInitialDatabase -Context PostgreSqlDbContext`` for **PostgreSQL**
 
 
-After the command has run there will be a folder created inside **DbAccess** project called **Migrations** which contain the migration scripts that will create the database.
+After the command has run there will be a folder created inside **DBAccess** project called **Migrations** which contain the migration scripts that will create the database.
 
  - Still inside **Package Manager Console**, execute the command :
    - ``Update-Database -Context MsSqlDbContext`` for **Microsoft SQL Server**
