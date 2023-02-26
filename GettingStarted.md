@@ -5,7 +5,7 @@
 In order to compile and run the API on your machine you will need  :
 
  - [Visual Studio](https://visualstudio.microsoft.com)
- - [.NET 6](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) (.NET Core)
+ - [.NET 7](https://dotnet.microsoft.com/en-us/download/dotnet/7.0)
  - A database server installed. The API is compatible with :
    - [Microsoft SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
    - [PostgreSQL](https://www.postgresql.org/)
@@ -21,7 +21,7 @@ To continue the tutorial, you must first install the database server ([Microsoft
 First you will need to modify the settings.  
 In order to do this, you have to :
  - Open **Visual Studio** with the solution
- - Open ``appsettings.json`` file inside **MyBlogAPI** project (root of the project).
+ - Open ``appsettings.json`` file inside **BlogCore** project (root of the project).
 
 You will have to modify these fields :
 ```json
@@ -36,15 +36,15 @@ You will have to modify these fields :
    - ``"DatabaseProvider": "MsSQL"`` for **Microsoft SQL Server**
  - Change  ``"Default": ""`` with your connection string.
    - By default it will be :
-     - ``Server=.;Database=MyBlogDb;Integrated Security=True;`` for **Microsoft SQL server**
-     - ``Host=localhost;Port=5432;Database=MyBlogDb;Username=postgres;Password=[YourPassword];"`` for **PostgreSQL**.
-     - *you can change choose what you want for the name of the database, **MyBlogDb** isn't an obligation.*
+     - ``Server=.;Database=BlogCore;Integrated Security=True;`` for **Microsoft SQL server**
+     - ``Host=localhost;Port=5432;Database=BlogCore;Username=postgres;Password=[YourPassword];"`` for **PostgreSQL**.
+     - *you can change choose what you want for the name of the database, **BlogCore** isn't an obligation.*
 
 Now you have to generate the scripts needed to create and configure the database.
-- Select **MyBlogAPI** for start-up project inside Visual Studio
+- Select **BlogCoreAPI** for start-up project inside Visual Studio
  - Open inside **Visual Studio** the **Package Manager Console** (Tools > NuGet Package Manager > Package Manager Console)
  - Inside **Package Manager Console** :
-   - Select **DbAccess** inside **Default project** picklist
+   - Select **DBAccess** inside **Default project** picklist
    - Execute the command :
      - ``Add-Migration CreateInitialDatabase -Context MsSqlDbContext`` for **Microsoft SQL Server**
      - ``Add-Migration CreateInitialDatabase -Context PostgreSqlDbContext`` for **PostgreSQL**
@@ -72,7 +72,7 @@ You can open your SQL Client ([SQL Server Management Studio](https://docs.micros
 
 ### In case you want to change the database provider
 
- - You can just remove the **Migration** folder inside **DbAccess** project and redo the previous instructions (save it before if you want to keep the previous database).
+ - You can just remove the **Migration** folder inside **DBAccess** project and redo the previous instructions (save it before if you want to keep the previous database).
  - Don't forget to change the settings inside **appsettings.json** for your new database as explained at the beginning.
  - *Of course, this is only valid for development / test purposes. In production, you will also have to export the data from the previous database to the new database.*
 
