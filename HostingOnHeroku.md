@@ -2,10 +2,13 @@
 
 This tutorial explain how to host the API on [Heroku](https://www.heroku.com/home).
 
-## Why Heroku
+:warning: **Update : Heroku no longer has a free option.**   
+A tutorial to host the API on [Render](https://render.com/) will come soon. This tutorial for Heroku is still working with a paid option.
 
-- Heroku have a free option for non-commercial app (proof of concept, personal projects, etc.).
-  - Heroku can also provide the database for free.
+## Heroku
+
+- ~~Heroku have a free option for non-commercial app (proof of concept, personal projects, etc.).~~
+  - ~~Heroku can also provide the database for free.~~
 - Heroku is easy to use (automatic deployment from github repository, not much configuration to do).
   - In case of personal project, perfect for saving time.
 - A developer community exists on Heroku
@@ -14,7 +17,7 @@ This tutorial explain how to host the API on [Heroku](https://www.heroku.com/hom
 
 - Create your Heroku app
 - Inside **Deploy** section, connect the repository with GitHub option.
-  - You just have to **fork** my GitHub repository first and then you can interconnect it with your Heroku app.
+  - You just have to **fork** the GitHub repository first and then you can interconnect it with your Heroku app.
 - Inside **Resources** section, add a **Heroku Postgre** Add-On.
 - Go to the **Settings** section
   - Add https://github.com/jincod/dotnetcore-buildpack inside the **Buildpacks**
