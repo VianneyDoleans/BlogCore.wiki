@@ -3,7 +3,7 @@
 This tutorial explain how to host the API on [Heroku](https://www.heroku.com/home).
 
 :warning: **Update : Heroku no longer has a free option.**   
-A tutorial to host the API on [Render](https://render.com/) will come soon. This tutorial for Heroku is still working with a paid option.
+A tutorial to host the API on [Render](HostingOnRender).
 
 ## Heroku
 
@@ -35,5 +35,3 @@ A tutorial to host the API on [Render](https://render.com/) will come soon. This
     - You just have to specify ``HerokuPostgreSQL`` instead of PostgreSQL or MsSQL for ``"DatabaseProvider": ""`` and complete ``"ConnectionStrings": { "Default" : "" }`` with Heroku postgre **Database Credentials**
 - Restart your Heroku app.
 - You can now open in a web page ``https://[YourHerokuAppName].herokuapp.com/swagger/index.html``
-
-(*Heroku app can take some time to wake up after a moment of inactivity, be aware of it*)
