@@ -3,7 +3,7 @@
 This tutorial explain how to host the API on [Heroku](https://www.heroku.com/home).
 
 :warning: **Update : Heroku no longer has a free option.**   
-A tutorial to host the API on [Render](HostingOnRender).
+A tutorial to [host BlogCore on Render is available](HostingOnRender) (Render has a free tier).
 
 ## Heroku
 
