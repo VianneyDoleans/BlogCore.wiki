@@ -19,7 +19,7 @@ We will create a WebService with Docker option and a PostgreSQL database.
 - Then, Create a **Web Service** on Render.
 - Connect the repository with GitHub option.
   - You just have to **fork** the GitHub repository first and then you can interconnect it with your **web service**.
-- Give a name, select a region, select Master branch as branch and Docker as runtime
+- Give a name, select a region, select Master branch as branch and Docker as runtime.
   - Before going to next page, click on **Advanced** button and specify : 
     - Dockerfile Path : ./Dockerfile
     - Environment variables : 
@@ -30,6 +30,6 @@ We will create a WebService with Docker option and a PostgreSQL database.
       JWT__SECRET: [the secret you want]
       (...) (other settings from appsettings.json inside BlogCoreApi folder of the github project can be changed with the same pattern : uppercase and "__")
       ```
-- Wait the time needed for Render to deploy the app and then you can open the site ``https://[YourAppName].onrender.com/swagger``
+- Wait the time needed for Render to deploy the app and then you can open the site ``https://[YourAppName].onrender.com/swagger``.
 
 *ps: Render take some time to wake up after a moment of inactivity with free tier*
